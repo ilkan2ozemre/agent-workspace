@@ -71,3 +71,7 @@ Memory collects facts nobody assigned a place to. They drift from the documents,
 - `<!-- every: src/*/ -->` in `MAP.md` makes the check insist that each of those folders is named there.
 - Run `./ws check` in CI or a pre-commit hook. It takes about a second.
 - `python3 tests/test_workspace.py` installs the template into throwaway projects, plants one fault at a time and expects every check to report it.
+
+## License
+
+[MIT](LICENSE)
