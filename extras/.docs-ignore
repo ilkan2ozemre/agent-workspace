@@ -1,0 +1,12 @@
+# What ./ws docs records: everything is left out, then the documents and small scripts are let back in.
+/*
+!/*.md
+!/.docs-ignore
+!/ws
+!/.workspace/
+!/notes/
+!/pods/
+!/.claude/
+settings.local.json
+__pycache__/
+.DS_Store
