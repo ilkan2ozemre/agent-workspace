@@ -13,7 +13,7 @@ Agents write a lot down. After a few weeks the same fact stands in four files, t
 | File | Holds | Read |
 |---|---|---|
 | `AGENTS.md` | rules | by every session, loads by itself |
-| `STATE.md` | goal, approach, current conclusions, what is closed | by every session, at the start and after compaction |
+| `STATE.md` | goal, approach, waiting ideas with what starts each, current conclusions, what is closed | by every session, at the start and after compaction |
 | `MAP.md` | where things are, and from "what you see" to the code | the same |
 | `notes/<group>/<topic>.md` | evidence, causes, measurements, dead ends | only when a question leads there |
 | `BOARD.md` | the board: who works on what, what is off limits | by workers, through `./ws pod` |

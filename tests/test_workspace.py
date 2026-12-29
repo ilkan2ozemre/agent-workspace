@@ -234,7 +234,7 @@ class Pods(Workspace):
     def test_worker_gets_everything(self):
         self.assign()
         said = run("./ws", "pod", "1", "Waffles", cwd=self.p).stdout
-        for words in ("You are POD #1 (Waffles)", "## Global rules", "sessions last an hour", "pods/work/pod-1/waffles-login-timeout/", "Branch: pod/1-waffles-login-timeout.", f"pods/reports/{DATE}/pod-1-waffles-login-timeout/"):
+        for words in ("You are POD #1 (Waffles)", "## Global rules", "sessions last an hour", "pods/work/pod-1-waffles-login-timeout/", "Branch: pod/1-waffles-login-timeout.", f"pods/reports/{DATE}/pod-1-waffles-login-timeout/"):
             self.assertIn(words, said)
         self.assertNotIn("## POD #2", said)
         self.assertEqual(run("./ws", "pod", "names", cwd=self.p).stdout, "waffles\n")
@@ -295,9 +295,9 @@ class Pods(Workspace):
     def test_worktree_has_an_old_board(self):
         run("git", "add", "-A", cwd=self.p)
         run("git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x", cwd=self.p)
-        made = run("git", "worktree", "add", "pods/work/pod-1/code", "-b", "w", cwd=self.p)
+        made = run("git", "worktree", "add", "pods/work/pod-1-waffles-login-timeout/code", "-b", "w", cwd=self.p)
         self.assertEqual(made.returncode, 0, made.stderr)
-        self.assertIn("This is a worktree", run("./ws", "pod", cwd=self.p / "pods/work/pod-1/code").stderr)
+        self.assertIn("This is a worktree", run("./ws", "pod", cwd=self.p / "pods/work/pod-1-waffles-login-timeout/code").stderr)
         self.assertEqual(run("git", "status", "--short", cwd=self.p).stdout, "")
 
 
@@ -332,8 +332,8 @@ class SeveralRepositories(Workspace):
         self.assertIn(".claude/hooks/start.py", kept)
         self.assertNotIn("src/", kept)
         self.assertIn("pods/briefs/_TEMPLATE.md", kept)
-        (self.p / "pods/work/pod-1").mkdir()
-        (self.p / "pods/work/pod-1/big.bin").write_text("x")
+        (self.p / "pods/work/pod-1-waffles-login-timeout").mkdir()
+        (self.p / "pods/work/pod-1-waffles-login-timeout/big.bin").write_text("x")
         self.assertIn("Nothing changed.", run("./ws", "docs", "save", "Again", cwd=self.p).stdout)
 
 
