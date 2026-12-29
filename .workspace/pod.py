@@ -103,7 +103,7 @@ def load(n, name=None):
     fault = unread(text)
     if fault:
         raise Fault(f"The brief {links[0]} {fault}.")
-    folder = f"pods/work/pod-{n}/{parts[2]}-{parts[3]}"
+    folder = f"pods/work/{brief.stem}"
     report = links[0].replace("pods/briefs/", "pods/reports/", 1)[:-3]
     head = f"You are POD #{n} ({held[0]}). Main folder: {ROOT}. Work folder: {folder}/. Branch: pod/{brief.stem[4:]}. Report folder: {report}/.\n"
     return "\n\n".join([head, top, rules[0].rstrip(), pods[0].rstrip(), f"# Your brief ({links[0]})\n\n{text.rstrip()}"])

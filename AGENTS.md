@@ -69,9 +69,9 @@ Coordinator, while workers run and when they finish:
 
 - Only you edit `BOARD.md`. It states what holds now: change or delete lines, never add dated ones. A lesson for every worker changes a global rule. Anything else goes in the topic's note.
 - Running workers do not see changes to the board or their brief. Message them when one matters to them.
-- When a worker finishes, open its pod at once. Move its off-limits areas to the list of finished work that is not yet merged, and delete that line when the work is merged or rejected.
+- When a worker finishes, open its pod at once. Move its off-limits areas and its work folder to the list of finished work that is not yet merged, and delete that line when the work is merged or rejected.
 - A large merge gets its own pod, one at a time. The worker merges the finished branches on its own branch, in its worktree, runs the checks and reports. You rerun the key check there, read the result and merge that branch into the main branch in the main folder.
-- Empty a pod's folder in `pods/work/` only when its work is merged or rejected and no open brief needs it. Remove a worktree with `git worktree remove <its folder>`, run in the repository it belongs to, before you delete the rest: otherwise Git still counts its branch as in use.
+- Delete a work folder in `pods/work/` only when its work is merged or rejected and no open brief needs it. Remove a worktree with `git worktree remove <its folder>`, run in the repository it belongs to, before you delete the rest: otherwise Git still counts its branch as in use.
 - Briefs in `pods/briefs/` and reports in `pods/reports/` stay for good, under the same date and name.
 <!-- /team -->
 
@@ -89,6 +89,7 @@ Coordinator, while workers run and when they finish:
 - Check claims against code, logs or measurements. Mark estimates, inferences and single-run conclusions TBC with the test that would settle them.
 - Write runs, measurements, explanations and evidence in the topic's note first. A new note goes in the folder of its group and starts with a title and a line `Answers: ...`.
 - `STATE.md` gets only the conclusion and the note's name. Keep a sentence there only if a fresh session would misunderstand a goal, approach, rule or current conclusion without it. Rewrite the existing line when a conclusion changes and remove obsolete text.
+- An idea or step that has to wait never stays only in a conversation: it gets a line in `STATE.md`, "Waiting ideas", with what starts it, and its details in the note.
 - No "Update", "Correction" or "Added later" paragraphs anywhere. Git keeps the history, the documents say what holds now.
 - Fix what the state review hook flags before finishing. When you change the overview, tell the user in one line what stayed there and what moved to a note.
 - When a folder, setting or tool is added or moved, change its row in `MAP.md` in the same edit. A new tool starts with a line that says what it does, and `./ws tools > notes/TOOLS.md` puts it in the list. Then run `./ws check`.
